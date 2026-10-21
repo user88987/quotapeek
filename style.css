@@ -31,7 +31,7 @@ a:hover { text-decoration: underline; }
 header { display: flex; align-items: center; gap: 14px; margin-bottom: 32px; }
 header img { width: 56px; height: 56px; }
 header a { color: var(--text); font-weight: 600; font-size: 20px; }
-h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 8px; }
+h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 8px; text-wrap: balance; }
 h2 { font-size: 21px; letter-spacing: -0.01em; margin: 40px 0 8px; }
 p, li { color: var(--text); }
 .lead { font-size: 21px; color: var(--secondary); margin: 0 0 32px; }
@@ -39,8 +39,7 @@ p, li { color: var(--text); }
 ul { padding-left: 20px; }
 li { margin: 6px 0; }
 code { font: 15px/1.4 ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
-.card { background: var(--card); border: 0.5px solid var(--line); border-radius: 14px; padding: 4px 20px; margin: 16px 0; }
-.card p { margin: 14px 0; }
 .links { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 8px; }
-footer { margin-top: 56px; padding-top: 20px; border-top: 0.5px solid var(--line); color: var(--secondary); font-size: 14px; }
+footer { margin-top: 56px; color: var(--secondary); font-size: 14px; }
+.shot { display: block; width: 100%; height: auto; border-radius: 10px; margin: 28px 0; }
 footer nav { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 8px; }

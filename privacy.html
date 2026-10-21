@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy · QuotaPeek</title>
+  <title>QuotaPeek Privacy</title>
   <meta name="description" content="QuotaPeek's privacy policy: it collects no data.">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
@@ -19,7 +19,7 @@
   <h2>What stays on your Mac</h2>
   <p>QuotaPeek works entirely on your Mac. It reads only the files you allow, when you connect a plan:</p>
   <ul>
-    <li><strong>Claude:</strong> reads <code>~/.claude/quotapeek/claude.json</code>, the usage percentages and reset times from Claude Code's status line. To set this up, QuotaPeek installs a small helper, <code>~/.claude/quotapeek/claude-statusline-bridge.sh</code>, and changes only the status-line command in <code>~/.claude/settings.json</code>, keeping a backup. Disconnect restores it.</li>
+    <li><strong>Claude:</strong> reads the plan usage Claude Code reports, saved in <code>~/.claude/quotapeek/</code>: the "Current session" and "Current week" lines of its <code>/usage</code> command (<code>usage.txt</code>), and the usage percentages, reset times, context share and cache state from its status line (<code>claude.json</code>). It also reads the record Claude Code writes in its logs (<code>~/.claude/projects</code>) when a plan limit is reached. To set this up, QuotaPeek installs a small helper, <code>~/.claude/quotapeek/claude-statusline-bridge.sh</code>, and in <code>~/.claude/settings.json</code> sets the status-line command and adds one Stop hook, keeping a backup. After each Claude Code reply the helper asks Claude Code for <code>/usage</code>, at most once a minute; Claude Code uses its own sign-in, and the helper never reads it. Disconnect restores your settings.</li>
     <li><strong>Codex:</strong> reads only the rate-limit and token-count lines in Codex's session logs in <code>~/.codex/sessions</code>, never your prompts or code.</li>
     <li><strong>Grok:</strong> reads only the usage lines in Grok Build's log, <code>~/.grok/logs/unified.jsonl</code>, never your prompts or code.</li>
   </ul>
@@ -29,7 +29,7 @@
   <p>The audits run on your Mac and send nothing anywhere:</p>
   <ul>
     <li><strong>Plan value:</strong> counts each reply's token numbers and model name in Claude Code's logs (<code>~/.claude/projects</code>) and each session's token totals in Codex's logs. It never reads prompts, replies or code. The totals are kept for 30 days in QuotaPeek's own folder, and Delete Audit Data removes them.</li>
-    <li><strong>Access:</strong> reads setting names and counts from Claude Code's <code>settings.json</code> and Codex's latest session log, such as the permission mode or how many hooks run. Never their values.</li>
+    <li><strong>Access:</strong> reads modes and counts from Claude Code's <code>settings.json</code> and Codex's latest session log, such as the permission mode or how many hooks run. Never commands, paths or keys.</li>
   </ul>
   <p>QuotaPeek also checks when Claude Code's logs last changed, to tell you when its numbers are out of date.</p>
 

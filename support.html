@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Support · QuotaPeek</title>
+  <title>QuotaPeek Support</title>
   <meta name="description" content="Help with QuotaPeek: connecting plans, adding API keys, and getting in touch.">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
@@ -15,7 +15,7 @@
   <p class="lead">Something not working, or a question? <a href="https://github.com/user88987/quotapeek/issues">Open an issue</a> and you'll get an answer there.</p>
 
   <h2>Connecting Claude</h2>
-  <p>Click Connect next to Claude and choose your <code>~/.claude</code> folder. QuotaPeek sets up Claude Code's status line to share its usage numbers. They update each time Claude Code replies, so the card shows how old they are when you haven't used Claude Code for a while. Disconnect puts your status line back.</p>
+  <p>Click Connect next to Claude and choose your <code>~/.claude</code> folder. QuotaPeek adds a small helper to Claude Code's settings, so its usage numbers update after each Claude Code reply. Disconnect puts your settings back.</p>
 
   <h2>Connecting Codex</h2>
   <p>Click Connect next to Codex and choose <code>~/.codex/sessions</code>. Numbers update after each Codex turn on your Mac.</p>
@@ -29,8 +29,11 @@
   <h2>Free and the unlock</h2>
   <p>QuotaPeek is free for one plan. A one-time purchase unlocks every plan, API balances, alerts and the plan-value audit; the supporter purchase unlocks the same and gives a little more. Other plans you connect stay connected and show once you unlock. To move it to another Mac, or after reinstalling, choose Restore Purchases in Settings › General.</p>
 
-  <h2>"Used since in the Claude app or an IDE"</h2>
-  <p>Claude Code only shares its limits through its status line, which runs in the Terminal. Use in the Claude app or an IDE isn't counted until your next reply in Terminal Claude Code, so the card says so.</p>
+  <h2>How Claude's numbers stay current</h2>
+  <p>After each Claude Code reply, in Terminal, the Claude app or an IDE, QuotaPeek's helper asks Claude Code for its usage, the same numbers <code>/usage</code> shows. If the card says "Waiting", send one message in Claude Code.</p>
+
+  <h2>Connect says "Choose ~/.grok/logs"</h2>
+  <p>Each plan only connects to its own tool's folder, so a folder picked by mistake isn't used. The folder appears once you've used that tool on this Mac.</p>
 
   <h2>A card says "Waiting"</h2>
   <p>The plan is connected but hasn't produced numbers yet. Use Claude Code, Codex or Grok Build once and they appear.</p>
