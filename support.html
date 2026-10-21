@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support · QuotaPeek</title>
+  <meta name="description" content="Help with QuotaPeek: connecting plans, adding API keys, and getting in touch.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><img src="icon.png" alt=""><a href="./">QuotaPeek</a></header>
+  <h1>Support</h1>
+  <p class="lead">Something not working, or a question? <a href="https://github.com/user88987/quotapeek/issues">Open an issue</a> and you'll get an answer there.</p>
+
+  <h2>Connecting Claude</h2>
+  <p>Click Connect next to Claude and choose your <code>~/.claude</code> folder. QuotaPeek sets up Claude Code's status line to share its usage numbers. They update each time Claude Code replies, so the card shows how old they are when you haven't used Claude Code for a while. Disconnect puts your status line back.</p>
+
+  <h2>Connecting Codex</h2>
+  <p>Click Connect next to Codex and choose <code>~/.codex/sessions</code>. Numbers update after each Codex turn on your Mac.</p>
+
+  <h2>Connecting Grok</h2>
+  <p>Grok's weekly limit comes from <a href="https://github.com/xai-org/grok-build">Grok Build</a>, signed in with your Grok subscription. Click Connect next to Grok and choose <code>~/.grok/logs</code>. Numbers update after each Grok Build prompt. Grok used only in the X app or on grok.com can't be shown.</p>
+
+  <h2>API balances</h2>
+  <p>In Settings › Providers, choose Add Key next to OpenRouter, DeepSeek or xAI. Keys stay in your Keychain and are sent only to that provider. Balances refresh every 30 minutes.</p>
+
+  <h2>A card says "Waiting"</h2>
+  <p>The plan is connected but hasn't produced numbers yet. Use Claude Code, Codex or Grok Build once and they appear.</p>
+
+  <h2>After a reset</h2>
+  <p>When a window resets, QuotaPeek shows "new window" instead of guessing 0%. New numbers arrive the next time you use that tool.</p>
+
+  <footer>
+    <nav><a href="./">Home</a><a href="privacy.html">Privacy policy</a></nav>
+    QuotaPeek is not affiliated with Anthropic, OpenAI, OpenRouter, DeepSeek or xAI.
+  </footer>
+</main>
+</body>
+</html>

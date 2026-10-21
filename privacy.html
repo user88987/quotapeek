@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · QuotaPeek</title>
+  <meta name="description" content="QuotaPeek's privacy policy: it collects no data.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><img src="icon.png" alt=""><a href="./">QuotaPeek</a></header>
+  <h1>Privacy policy</h1>
+  <p class="meta">Effective 21 October 2026</p>
+
+  <p><strong>QuotaPeek collects no data.</strong> It has no account, no analytics, no advertising and no tracking. Nothing about you or your usage is sent to us, because there is no server of ours to send it to.</p>
+
+  <h2>What stays on your Mac</h2>
+  <p>QuotaPeek works entirely on your Mac. It reads only the files you allow, when you connect a plan:</p>
+  <ul>
+    <li><strong>Claude:</strong> reads <code>~/.claude/quotapeek/claude.json</code>, the usage percentages and reset times from Claude Code's status line. To set this up, QuotaPeek installs a small helper, <code>~/.claude/quotapeek/claude-statusline-bridge.sh</code>, and changes only the status-line command in <code>~/.claude/settings.json</code>, keeping a backup. Disconnect restores it.</li>
+    <li><strong>Codex:</strong> reads only the rate-limit lines in Codex's session logs in <code>~/.codex/sessions</code>, never your prompts or code.</li>
+    <li><strong>Grok:</strong> reads only the usage lines in Grok Build's log, <code>~/.grok/logs/unified.jsonl</code>, never your prompts or code.</li>
+  </ul>
+  <p>QuotaPeek keeps your settings and the little it needs for alerts (such as which alerts it has already sent) in its own preferences on your Mac. It keeps no usage history.</p>
+
+  <h2>API keys</h2>
+  <p>If you add an API key for OpenRouter, DeepSeek or xAI, it is stored in your Mac's Keychain. QuotaPeek sends it only to that provider's official API, to read your balance:</p>
+  <ul>
+    <li><code>openrouter.ai</code> (<code>/api/v1/key</code> and <code>/api/v1/credits</code>)</li>
+    <li><code>api.deepseek.com</code> (<code>/user/balance</code>)</li>
+    <li><code>management-api.x.ai</code> (your team's prepaid balance)</li>
+  </ul>
+  <p>Those requests are covered by each provider's own privacy policy. QuotaPeek contacts no other host.</p>
+
+  <h2>Notifications</h2>
+  <p>Usage alerts are optional and are made on your Mac. Nothing is sent to produce them.</p>
+
+  <h2>Removing your data</h2>
+  <p>Disconnect a plan or remove a key in QuotaPeek's Settings. Disconnect Claude before deleting the app, so your status line is put back. Deleting the app leaves its preferences in <code>~/Library/Containers/com.quotapeek.QuotaPeek</code>; delete that folder to remove them. Keys you added stay in your Keychain until you delete them there.</p>
+
+  <h2>Children</h2>
+  <p>QuotaPeek collects no personal information from anyone, including children.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy: <a href="https://github.com/user88987/quotapeek/issues">open an issue</a>.</p>
+
+  <footer>
+    <nav><a href="./">Home</a><a href="support.html">Support</a></nav>
+    QuotaPeek is not affiliated with Anthropic, OpenAI, OpenRouter, DeepSeek or xAI.
+  </footer>
+</main>
+</body>
+</html>
