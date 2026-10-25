@@ -27,19 +27,28 @@
   <p>In Settings › Providers, choose Add Key next to OpenRouter, DeepSeek or xAI. Keys stay in your Keychain and are sent only to that provider. Balances refresh every 30 minutes.</p>
 
   <h2>Free and the unlock</h2>
-  <p>QuotaPeek is free for one plan. A one-time purchase unlocks every plan, API balances, alerts and the plan-value audit; the supporter purchase unlocks the same and gives a little more. Other plans you connect stay connected and show once you unlock. To move it to another Mac, or after reinstalling, choose Restore Purchases in Settings › General.</p>
+  <p>QuotaPeek is free for one plan. A one-time purchase unlocks every plan, week charts, API balances, alerts and the plan-value audit, on your Mac and your iPhone; the supporter purchase unlocks the same and gives a little more. Other plans you connect stay connected and show once you unlock. To move it to another Mac, or after reinstalling, choose Restore Purchases in Settings › General (on the iPhone, in the unlock screen).</p>
 
   <h2>How Claude's numbers stay current</h2>
-  <p>After each Claude Code reply, in Terminal, the Claude app or an IDE, QuotaPeek's helper asks Claude Code for its usage, the same numbers <code>/usage</code> shows. If the card says "Waiting", send one message in Claude Code.</p>
+  <p>After each Claude Code reply, in Terminal, the Claude app or an IDE, QuotaPeek's helper asks Claude Code for its usage, the same numbers <code>/usage</code> shows. If Claude says "Waiting", send one message in Claude Code.</p>
 
   <h2>Connect says "Choose ~/.grok/logs"</h2>
   <p>Each plan only connects to its own tool's folder, so a folder picked by mistake isn't used. The folder appears once you've used that tool on this Mac.</p>
 
-  <h2>A card says "Waiting"</h2>
+  <h2>A plan says "Waiting"</h2>
   <p>The plan is connected but hasn't produced numbers yet. Use Claude Code, Codex or Grok Build once and they appear.</p>
 
   <h2>After a reset</h2>
-  <p>When a window resets, QuotaPeek shows "new window" instead of guessing 0%. New numbers arrive the next time you use that tool.</p>
+  <p>When a window resets, QuotaPeek shows "—" and when it reset ("Reset 8:41 AM") instead of guessing 0%. New numbers arrive the next time you use that tool. Between sessions, Claude's 5 hours shows "Not started".</p>
+
+  <h2>The arrow under a meter</h2>
+  <p>From version 1.1, each limit is a ten-block meter with a small arrow under it, where you'd be if you used that window evenly. Lit blocks past the arrow mean you're using it faster than time passes. When that pace would run the window out before it resets, the meter turns orange and the line says when, as an estimate: "Out 11:20 AM".</p>
+
+  <h2>Week charts</h2>
+  <p>With Premium, click a plan (tap it on the iPhone) to see this week against your usual pace and the limit. Every point is a reading the tool reported. Codex and Grok charts start from their logs; Claude's fills in from the day you first run 1.1, and its usual pace appears after a full week.</p>
+
+  <h2>QuotaPeek on iPhone</h2>
+  <p>Plans come from QuotaPeek on your Mac through your iCloud account, so keep QuotaPeek running there (Settings › General › Open at login). If the iPhone says "Numbers update while QuotaPeek runs on your Mac.", open QuotaPeek on the Mac. API balances can also be read on the iPhone itself: tap the key button and add a key, which stays in the iPhone's Keychain. With Premium, a Usage tab shows the last 7 or 30 days of your Claude Code and Codex use at API prices; it appears a few minutes after the Mac first counts.</p>
 
   <footer>
     <nav><a href="./">Home</a><a href="privacy.html">Privacy policy</a></nav>

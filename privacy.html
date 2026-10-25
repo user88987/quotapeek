@@ -12,14 +12,14 @@
 <main>
   <header><img src="icon.png" alt=""><a href="./">QuotaPeek</a></header>
   <h1>Privacy policy</h1>
-  <p class="meta">Effective 21 October 2026</p>
+  <p class="meta">Effective 25 October 2026</p>
 
   <p><strong>QuotaPeek collects no data.</strong> It has no account, no analytics, no advertising and no tracking. Nothing about you or your usage is sent to us, because there is no server of ours to send it to.</p>
 
   <h2>What stays on your Mac</h2>
-  <p>QuotaPeek works entirely on your Mac. It reads only the files you allow, when you connect a plan:</p>
+  <p>QuotaPeek works on your Mac. The only thing it shares is with your own iPhone, through your iCloud account (see "Your iPhone" below). It reads only the files you allow, when you connect a plan:</p>
   <ul>
-    <li><strong>Claude:</strong> reads the plan usage Claude Code reports, saved in <code>~/.claude/quotapeek/</code>: the "Current session" and "Current week" lines of its <code>/usage</code> command (<code>usage.txt</code>), and the usage percentages, reset times, context share and cache state from its status line (<code>claude.json</code>). It also reads the record Claude Code writes in its logs (<code>~/.claude/projects</code>) when a plan limit is reached. To set this up, QuotaPeek installs a small helper, <code>~/.claude/quotapeek/claude-statusline-bridge.sh</code>, and in <code>~/.claude/settings.json</code> sets the status-line command and adds one Stop hook, keeping a backup. After each Claude Code reply the helper asks Claude Code for <code>/usage</code>, at most once a minute, and a few times a day which kind of plan you have (<code>claude auth status</code>), keeping only that one word, such as "max", in <code>plan.txt</code>. Claude Code uses its own sign-in for both, and the helper never reads it. The helper asks only while QuotaPeek is running: QuotaPeek marks an empty file, <code>~/.claude/quotapeek/.app-seen</code>, while it runs and removes it when it quits; if QuotaPeek stops some other way, the mark stops counting after an hour. Disconnect restores your settings.</li>
+    <li><strong>Claude:</strong> reads the plan usage Claude Code reports, saved in <code>~/.claude/quotapeek/</code>: the "Current session" and "Current week" lines of its <code>/usage</code> command (<code>usage.txt</code>), and the usage percentages, reset times, context share and cache state from its status line (<code>claude.json</code>). It also reads the record Claude Code writes in its logs (<code>~/.claude/projects</code>) when a plan limit is reached. To set this up, QuotaPeek installs a small helper, <code>~/.claude/quotapeek/claude-statusline-bridge.sh</code>, and in <code>~/.claude/settings.json</code> sets the status-line command and adds one Stop hook, keeping a backup. After each Claude Code reply the helper asks Claude Code for <code>/usage</code>, at most once a minute, and a few times a day which kind of plan you have (<code>claude auth status</code>), keeping only that one word, such as "max", in <code>plan.txt</code>. From version 1.1, for a Max plan it also reads one field of Claude Code's profile file, <code>~/.claude.json</code> (the plan's rate-limit tier), and keeps only "max_5x" or "max_20x" in <code>tier.txt</code>, so QuotaPeek can show Max 5x or Max 20x. Nothing else from that file is kept. Also from version 1.1, in sessions of the Claude app, which signs in on its own and can be on another account, the helper keeps a 12-character code made from the account id the Claude app gives its sessions, never the id itself or your email, in <code>account.txt</code>, so QuotaPeek can tell you when the Claude app is on another account than Claude Code. Claude Code uses its own sign-in for all of this, and the helper never reads it. The helper asks only while QuotaPeek is running: QuotaPeek marks an empty file, <code>~/.claude/quotapeek/.app-seen</code>, while it runs and removes it when it quits; if QuotaPeek stops some other way, the mark stops counting after an hour. Disconnect restores your settings.</li>
     <li><strong>Codex:</strong> reads only the rate-limit and token-count lines in Codex's session logs in <code>~/.codex/sessions</code>, never your prompts or code.</li>
     <li><strong>Grok:</strong> reads only the usage lines in Grok Build's log, <code>~/.grok/logs/unified.jsonl</code>, never your prompts or code.</li>
     <li><strong>Grok Bot</strong> (from version 1.1): in the folder you allow, <code>~/Library/Application Support/Grok Bot/sand-client-persistence</code>, opens only the weekly usage file (the share used, the reset time and the plan's name). Your chats and sign-in data in the same folder are never opened.</li>
@@ -29,10 +29,17 @@
   <h2>Audits</h2>
   <p>The audits run on your Mac and send nothing anywhere:</p>
   <ul>
-    <li><strong>Plan value:</strong> counts each reply's token numbers and model name in Claude Code's logs (<code>~/.claude/projects</code>) and each session's token totals in Codex's logs. It never reads prompts, replies or code. The totals are kept for 30 days in QuotaPeek's own folder, and Delete Audit Data removes them.</li>
+    <li><strong>Plan value:</strong> counts each reply's token numbers and model name in Claude Code's logs (<code>~/.claude/projects</code>) and each session's token totals in Codex's logs. It never reads prompts, replies or code. The totals are kept for 30 days in QuotaPeek's own folder. Delete Audit Data removes them, and so does Delete Usage History in Settings.</li>
     <li><strong>Access:</strong> reads modes and counts from Claude Code's <code>settings.json</code> and Codex's latest session log, such as the permission mode or how many hooks run. Never commands, paths or keys.</li>
   </ul>
   <p>QuotaPeek also checks when Claude Code's logs last changed, to tell you when its numbers are out of date.</p>
+
+  <h2>Week charts</h2>
+  <p>With QuotaPeek Premium (from version 1.1), QuotaPeek draws each plan's week from the usage it reads: when, the share of the weekly limit used, and when it resets. It keeps these readings for five weeks in its own folder on your Mac, for weekly limits only. For Codex and Grok Build it also takes the same numbers from earlier lines of their logs. The free version keeps none. Delete Usage History in Settings › Privacy removes them.</p>
+
+  <h2>Your iPhone</h2>
+  <p>If you use QuotaPeek on iPhone (from version 1.1), your Mac shares what its widgets show through your own iCloud account's key-value storage: plan names, the shares used, reset times, API balances and, with Premium, each plan's week chart. With Premium it also shares, for the iPhone's Usage tab: each day's token counts per model from Claude Code's and Codex's logs, their value at API list prices, how each plan's past weeks ended, and when a limit ran out. Never prompts, code, or file and folder names. Only devices signed in to your iCloud account can read it; we can't. Apple stores it under its own privacy policy.</p>
+  <p>The iPhone app can also read API balances itself, with no Mac: an OpenRouter, DeepSeek or xAI key you add there stays in that iPhone's Keychain and is sent only to its own provider (openrouter.ai, api.deepseek.com, management-api.x.ai), as on the Mac. Remove Key in the app deletes it.</p>
 
   <h2>API keys</h2>
   <p>If you add an API key for OpenRouter, DeepSeek or xAI, it is stored in your Mac's Keychain. QuotaPeek sends it only to that provider's official API, to read your balance:</p>
@@ -41,7 +48,7 @@
     <li><code>api.deepseek.com</code> (<code>/user/balance</code>)</li>
     <li><code>management-api.x.ai</code> (your team's prepaid balance)</li>
   </ul>
-  <p>Those requests are covered by each provider's own privacy policy. Apart from the App Store, for the unlock, QuotaPeek contacts no other host.</p>
+  <p>Those requests are covered by each provider's own privacy policy. Apart from the App Store, for the unlock, and iCloud, for your iPhone, QuotaPeek contacts no other host.</p>
 
   <h2>Purchases</h2>
   <p>The one-time unlock (or the supporter unlock) is bought through the App Store. Apple handles the payment; QuotaPeek only learns whether the unlock was bought, from your Mac's App Store receipt.</p>
@@ -50,7 +57,7 @@
   <p>Usage alerts are optional and are made on your Mac. Nothing is sent to produce them.</p>
 
   <h2>Removing your data</h2>
-  <p>Disconnect a plan or remove a key in QuotaPeek's Settings. Disconnect Claude before deleting the app, so your status line is put back. Deleting the app leaves its preferences in <code>~/Library/Containers/com.quotapeek.QuotaPeek</code>; delete that folder to remove them. Keys you added stay in your Keychain until you delete them there.</p>
+  <p>Disconnect a plan or remove a key in QuotaPeek's Settings. Delete Usage History in Settings › Privacy removes the audit totals and the week charts' readings, and the charts and usage figures on your iPhone at the next sync. Disconnect Claude before deleting the app, so your status line is put back. Deleting the app leaves its preferences in <code>~/Library/Containers/com.quotapeek.QuotaPeek</code>; delete that folder to remove them. Keys you added stay in your Keychain until you delete them there.</p>
 
   <h2>Children</h2>
   <p>QuotaPeek collects no personal information from anyone, including children.</p>
