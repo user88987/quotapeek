@@ -12,7 +12,7 @@
 <main>
   <header><img src="icon.png" alt=""><a href="./">QuotaPeek</a></header>
   <h1>Privacy policy</h1>
-  <p class="meta">Effective 25 October 2026</p>
+  <p class="meta">Effective 27 October 2026</p>
 
   <p><strong>QuotaPeek collects no data.</strong> It has no account, no analytics, no advertising and no tracking. Nothing about you or your usage is sent to us, because there is no server of ours to send it to.</p>
 
@@ -38,8 +38,9 @@
   <p>With QuotaPeek Premium (from version 1.1), QuotaPeek draws each plan's week from the usage it reads: when, the share of the weekly limit used, and when it resets. It keeps these readings for five weeks in its own folder on your Mac, for weekly limits only. For Codex and Grok Build it also takes the same numbers from earlier lines of their logs. The free version keeps none. Delete Usage History in Settings › Privacy removes them.</p>
 
   <h2>Your iPhone</h2>
-  <p>If you use QuotaPeek on iPhone (from version 1.1), your Mac shares what its widgets show through your own iCloud account's key-value storage: plan names, the shares used, reset times, API balances and, with Premium, each plan's week chart. With Premium it also shares, for the iPhone's Usage tab: each day's token counts per model from Claude Code's and Codex's logs, their value at API list prices, how each plan's past weeks ended, and when a limit ran out. Never prompts, code, or file and folder names. Only devices signed in to your iCloud account can read it; we can't. Apple stores it under its own privacy policy.</p>
+  <p>If you use QuotaPeek on iPhone (from version 1.1), your Mac shares what its widgets show through your own iCloud account's key-value storage: plan names, the shares used, reset times, API balances and, with Premium, each plan's week chart. With Premium it also shares, for the iPhone's Usage tab: each day's token counts per model from Claude Code's and Codex's logs, the tokens in each hour of the day, their value at API list prices, when each Claude Code and Codex session started and how long it ran, how each plan's past weeks ended, and when a limit ran out. Never prompts, code, or file and folder names. Only devices signed in to your iCloud account can read it; we can't. Apple stores it under its own privacy policy.</p>
   <p>The iPhone app can also read API balances itself, with no Mac: an OpenRouter, DeepSeek or xAI key you add there stays in that iPhone's Keychain and is sent only to its own provider (openrouter.ai, api.deepseek.com, management-api.x.ai), as on the Mac. Remove Key in the app deletes it.</p>
+  <p>It can also read what your Anthropic or OpenAI organization was billed for API use, with an organization admin key you create and add there. The key is sent only to <code>api.anthropic.com</code> (<code>/v1/organizations/cost_report</code>) or <code>api.openai.com</code> (<code>/v1/organization/costs</code>). An admin key can manage your whole organization; QuotaPeek only reads costs with it and never changes anything. It stays in that iPhone's Keychain and isn't restored to another device from a backup. You can give the key an expiry, and revoke it in the provider's console at any time.</p>
 
   <h2>API keys</h2>
   <p>If you add an API key for OpenRouter, DeepSeek or xAI, it is stored in your Mac's Keychain. QuotaPeek sends it only to that provider's official API, to read your balance:</p>
